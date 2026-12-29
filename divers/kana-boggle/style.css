@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #17251f;
+  --muted: #78827b;
+  --paper: #f3f1e9;
+  --tile: #fffdf7;
+  --accent: #c65e3b;
+  --accent-soft: #f4d8ca;
+  --line: #deded3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+.app { width: min(100% - 32px, 560px); margin: 0 auto; padding: 28px 0 24px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.eyebrow { margin:0 0 5px; font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--muted); }
+h1 { margin:0; font-size:clamp(28px,7vw,38px); letter-spacing:-.05em; }
+button { font:inherit; cursor:pointer; }
+.size-control { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; font-weight:600; }
+.size-control select { font:inherit; color:var(--ink); background:var(--tile); border:1px solid var(--line); border-radius:999px; padding:9px 10px; }
+.quiet-button { border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:10px 14px; font-size:12px; font-weight:600; }
+.status { display:grid; grid-template-columns:repeat(3,1fr); margin:25px 0 12px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.status div { display:flex; flex-direction:column; gap:3px; align-items:center; }
+.status div + div { border-left:1px solid var(--line); }
+.stat-label { color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.13em; }
+.status strong { font-size:22px; font-variant-numeric:tabular-nums; }
+.instructions { text-align:center; font-size:13px; color:#59665e; margin:17px 0; }
+.board {
+  display:grid; grid-template-columns:repeat(var(--board-size,5),1fr); gap:8px; width:100%;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+.tile {
+  aspect-ratio:1; display:flex; justify-content:center; align-items:center;
+  border:1px solid #e6e2d6; border-radius:13px; background:var(--tile);
+  box-shadow:0 3px 0 #e2dfd4; font-family:"Noto Sans JP",sans-serif;
+  font-size:clamp(21px,6.1vw,31px); font-weight:600; color:var(--ink);
+  transition:transform .08s, background .08s, border-color .08s;
+}
+.tile.selected { background:var(--accent-soft); border-color:var(--accent); transform:scale(.96); }
+.tile:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.word-panel { margin-top:26px; }
+.panel-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+h2 { font-size:16px; margin:0; }
+#last-result { color:var(--muted); font-size:12px; }
+.found-words,.missed-words { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:13px 0 0; }
+.found-words li,.missed-words li { background:#e8e7de; border-radius:7px; padding:6px 10px; font-family:"Noto Sans JP",sans-serif; font-size:15px; }
+.found-words li small { display:block; font-family:"DM Sans",sans-serif; font-size:10px; color:var(--muted); margin-top:2px; }
+.end-panel { margin-top:25px; padding:20px; border:1px solid var(--line); border-radius:16px; background:#faf9f3; }
+.end-panel h2 { font-size:20px; }
+.final-score { margin:10px 0; }
+.end-panel h3 { font-size:13px; margin:22px 0 0; }
+.primary-button { margin-top:20px; border:0; border-radius:999px; background:var(--ink); color:white; padding:12px 20px; font-weight:600; }
+footer { margin-top:32px; text-align:center; color:var(--muted); font-size:10px; }
+@media (min-width:520px) { .board { gap:10px; } .tile { border-radius:15px; } }
+[hidden] { display:none !important; }
+@media (max-width: 420px) {
+  .app { width:min(100% - 22px, 560px); padding-top:16px; }
+  .topbar { flex-wrap:wrap; gap:10px; }
+  .topbar > div { flex:1 1 100%; }
+  .quiet-button { padding:9px 11px; }
+  .board { gap:6px; }
+  .tile { border-radius:9px; font-size:clamp(20px,8vw,30px); }
+  .status { margin-top:17px; }
+}

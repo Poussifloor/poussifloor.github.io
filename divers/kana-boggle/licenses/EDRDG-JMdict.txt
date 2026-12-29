@@ -1,0 +1,23 @@
+JMdict-B NG data attribution
+
+The dictionary data is based on JMdict, the Japanese-Multilingual Dictionary
+Project, copyright Electronic Dictionary Research and Development Group
+(EDRDG). Project information:
+https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html
+
+The EDRDG dictionary files are distributed under the Creative Commons
+Attribution-ShareAlike License, version 4.0 (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The JMdict-derived data and adaptations distributed with this application
+must retain appropriate attribution and comply with the applicable
+ShareAlike terms. This notice does not imply endorsement by EDRDG.
+
+Source selected for this project: JMdict-B NG (English-only distribution
+excluding the approximately 7,000 entries imported from JMnedict).
+Official distribution archive:
+https://www.edrdg.org/pub/Nihongo/
+
+This application uses only Japanese readings, kanji spellings and grammatical
+labels from the source. Translation glosses are not included in the compiled
+runtime dictionary.

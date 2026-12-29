@@ -1,0 +1,6 @@
+data/source/*
+!data/source/.gitkeep
+data/dictionary.json
+data/dictionary.json.tmp
+__pycache__/
+.venv/

@@ -1521,10 +1521,10 @@ function eng(){
 
       '<div class="cart">' +
         '<div><em>Discipline</em>'+esc(p.tag)+'</div>' +
-        '<div><em>Rôle</em>'+listOrTextHTML(p.role, "role")+'</div>' +
-        '<div><em>Outils</em>'+esc(p.tools)+'</div>' +
-        '<div><em>Statut</em>'+esc(p.status)+'</div>' +
-        '<div><em>Planche</em>'+String(i+1).padStart(2,"0")+' / '+P.length+'</div>' +
+        '<div><em>RRole</em>'+listOrTextHTML(p.role, "role")+'</div>' +
+        '<div><em>Tools</em>'+esc(p.tools)+'</div>' +
+        '<div><em>Status</em>'+esc(p.status)+'</div>' +
+        '<div><em>Sheet</em>'+String(i+1).padStart(2,"0")+' / '+P.length+'</div>' +
       '</div>' +
     '</article>';
   });
@@ -1539,7 +1539,7 @@ function cl2(){
     h+='<article class="C2">' +
       '<div class="hd">' +
         '<h3>'+esc(p.name)+'</h3>' +
-        '<span class="r">Projet '+String(i+1).padStart(2,"0")+' / '+P.length+' · '+esc(p.tag)+'</span>' +
+        '<span class="r">project '+String(i+1).padStart(2,"0")+' / '+P.length+' · '+esc(p.tag)+'</span>' +
       '</div>' +
       '<div class="bd">' +
         '<div class="side">' +
@@ -1570,14 +1570,14 @@ function formal(){
 
   P.forEach(function(p,i){
     h+='<article class="F">' +
-      '<div class="ref">Dossier de projet n° '+(i+1)+' · '+esc(p.tag)+'</div>' +
+      '<div class="ref">Project folder n° '+(i+1)+' · '+esc(p.tag)+'</div>' +
       '<h3>'+esc(p.name)+'</h3>' +
       '<div class="m">'+esc(p.meta)+'</div>' +
 
       '<table>' +
-        '<tr><th scope="row">Rôle</th><td>'+listOrTextHTML(p.role, "role")+'</td></tr>' +
-        '<tr><th scope="row">Outils</th><td>'+esc(p.tools)+'</td></tr>' +
-        '<tr><th scope="row">Statut</th><td>'+esc(p.status)+'</td></tr>' +
+        '<tr><th scope="row">Role</th><td>'+listOrTextHTML(p.role, "role")+'</td></tr>' +
+        '<tr><th scope="row">Tools</th><td>'+esc(p.tools)+'</td></tr>' +
+        '<tr><th scope="row">Status</th><td>'+esc(p.status)+'</td></tr>' +
       '</table>' +
 
       '<div class="figs">' +
@@ -1659,7 +1659,7 @@ function sheet(){
     var page1Sections=filterSections(p,introKeys);
     var page2Sections=remainingSections(p,introKeys);
 
-    /* Si un projet n'utilise aucun des intitulés standard,
+    /* Si un project n'utilise aucun des intitulés standard,
        on place ses deux premières sections sous l'image principale. */
     if(!page1Sections.length){
       page1Sections=page2Sections.slice(0,2);
@@ -1669,7 +1669,7 @@ function sheet(){
     h+='<article class="P">' +
       '<section class="page page1">' +
         '<div class="head">' +
-          '<div><div class="ey">'+esc(p.tag)+' · Projet '+String(i+1).padStart(2,'0')+'</div><h3>'+esc(p.name)+'</h3><div class="meta">'+esc(p.meta)+'</div></div>' +
+          '<div><div class="ey">'+esc(p.tag)+' · Project '+String(i+1).padStart(2,'0')+'</div><h3>'+esc(p.name)+'</h3><div class="meta">'+esc(p.meta)+'</div></div>' +
           '<div class="num">'+String(i+1).padStart(2,'0')+'</div>' +
         '</div>' +
 
@@ -1679,7 +1679,7 @@ function sheet(){
             '<div class="introtext">'+renderBlocks(page1Sections)+'</div>' +
             '<div class="facts">' +
               '<div class="fact"><em>My role</em><strong>'+listOrTextHTML(p.role, "role")+'</strong></div>' +
-              '<div class="fact"><em>Outils</em><strong>'+esc(p.tools)+'</strong></div>' +
+              '<div class="fact"><em>Tools</em><strong>'+esc(p.tools)+'</strong></div>' +
               '<div class="statuspill">'+esc(p.status)+'</div>' +
               '<div class="kpis">'+p.kpi.map(function(k){return '<div><span>'+esc(k[0])+'</span><b>'+esc(k[1])+'</b></div>';}).join('')+'</div>' +
             '</div>' +

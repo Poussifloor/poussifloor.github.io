@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17251f">
+  <title>Kana Boggle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">JEU DE MOTS JAPONAIS</p>
+        <h1>Kana Boggle</h1>
+      </div>
+      <label class="size-control" for="board-size">Grille <select id="board-size" aria-label="Taille de la grille"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option></select></label>
+      <button id="new-game" class="quiet-button" type="button">Nouvelle partie</button>
+    </header>
+
+    <section class="status" aria-label="État de la partie">
+      <div><span class="stat-label">TEMPS</span><strong id="timer">03:00</strong></div>
+      <div><span class="stat-label">SCORE</span><strong id="score">0</strong></div>
+      <div><span class="stat-label">MOTS</span><strong id="word-count">0</strong></div>
+    </section>
+
+    <p id="instructions" class="instructions">Trace un mot sur la grille, puis relâche pour valider.</p>
+    <section id="board" class="board" aria-label="Grille de kana"></section>
+
+    <section class="word-panel">
+      <div class="panel-heading">
+        <h2>Mots trouvés</h2>
+        <span id="last-result" aria-live="polite">À toi de jouer</span>
+      </div>
+      <ul id="found-words" class="found-words"></ul>
+    </section>
+
+    <section id="end-panel" class="end-panel" hidden>
+      <h2>Partie terminée</h2>
+      <p class="final-score">Score : <strong id="final-score">0</strong></p>
+      <p id="solution-summary"></p>
+      <h3>Autres mots possibles</h3>
+      <ul id="missed-words" class="missed-words"></ul>
+      <button id="play-again" class="primary-button" type="button">Rejouer</button>
+    </section>
+
+    <footer>Données lexicales JMdict-B NG · EDRDG</footer>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
