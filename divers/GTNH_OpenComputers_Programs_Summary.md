@@ -1,3 +1,8 @@
+---
+layout: page
+title: /divers/GTNH:OC
+---
+
 # OpenComputers programs for GregTech: New Horizons (GTNH)
 
 **Research date:** 31 December 2026  
